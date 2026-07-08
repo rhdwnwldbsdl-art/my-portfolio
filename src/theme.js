@@ -1,32 +1,35 @@
 import { createTheme } from '@mui/material/styles';
 
 /**
- * 컬러 팔레트 디자인 시스템1.md 의 CSS 변수를 그대로 참조하는 MUI 테마.
- * palette 값에 var(--color-*) 를 직접 연결해 index.css 의 :root / 다크모드
- * 변수가 바뀌면 테마도 자동으로 함께 반영된다.
+ * 컬러 팔레트 디자인 시스템1.md 의 라이트 모드 색상을 사용하는 MUI 테마.
+ * MUI는 ripple/hover 등 내부 상태 색상을 계산할 때 alpha()/decomposeColor()로
+ * palette 값을 직접 파싱하므로 var(--color-*) 문자열을 넣으면 파싱에 실패해
+ * "Minified MUI error #9"와 함께 렌더링이 통째로 중단된다(빈 화면 원인).
+ * 그래서 palette 값은 실제 hex로 고정하고, index.css 의 CSS 변수는
+ * MUI 색상 계산을 거치지 않는 일반 sx 배경색/텍스트색 용도로만 사용한다.
  */
 const theme = createTheme({
   palette: {
     primary: {
-      main: 'var(--color-primary)',
-      light: 'var(--color-primary-light)',
-      dark: 'var(--color-primary-dark)',
+      main: '#EC5C8D',
+      light: '#F49CBC',
+      dark: '#D6316E',
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: 'var(--color-secondary)',
-      light: 'var(--color-secondary)',
-      dark: 'var(--color-primary-dark)',
-      contrastText: 'var(--color-text-primary)',
+      main: '#FBD9E5',
+      light: '#FBD9E5',
+      dark: '#D6316E',
+      contrastText: '#333333',
     },
     background: {
-      default: 'var(--color-bg-primary)',
-      paper: 'var(--color-bg-primary)',
+      default: '#FFFFFF',
+      paper: '#FFFFFF',
     },
     text: {
-      primary: 'var(--color-text-primary)',
-      secondary: 'var(--color-text-secondary)',
-      disabled: 'var(--color-text-muted)',
+      primary: '#333333',
+      secondary: '#7A8AA0',
+      disabled: '#A8AFBD',
     },
   },
   typography: {
