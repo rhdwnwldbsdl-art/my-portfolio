@@ -1,0 +1,76 @@
+:root {
+  /* Primary Colors */
+  --color-primary: #EC5C8D;
+  --color-primary-light: #F49CBC;
+  --color-primary-dark: #D6316E;
+
+  /* Secondary Colors */
+  --color-secondary: #FBD9E5;
+  --color-accent: #F0468A;
+
+  /* Background Colors */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #FBD9E5;
+
+  /* Text Colors */
+  --color-text-primary: #333333;
+  --color-text-secondary: #7A8AA0;
+  --color-text-muted: #A8AFBD;
+
+  /* Interactive Colors */
+  --color-button-primary: #F0468A;
+  --color-button-hover: #D6316E;
+  --color-link: #EC5C8D;
+  --color-link-hover: #F0468A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #F49CBC;
+    --color-primary-light: #FBD9E5;
+    --color-primary-dark: #EC5C8D;
+
+    --color-secondary: #3A2A32;
+    --color-accent: #F0468A;
+
+    --color-bg-primary: #1F1A1D;
+    --color-bg-secondary: #2A2126;
+
+    --color-text-primary: #F5F0F2;
+    --color-text-secondary: #C4B8BE;
+    --color-text-muted: #8A8087;
+
+    --color-button-primary: #F0468A;
+    --color-button-hover: #F49CBC;
+    --color-link: #F49CBC;
+    --color-link-hover: #F0468A;
+  }
+}
+
+/* CSS 초기화 */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
